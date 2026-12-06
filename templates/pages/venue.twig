@@ -44,8 +44,8 @@
     <dl>
       <dt>{{ t('venue.elsewhere') }}</dt>
       <dd>
-        <ul class="plain">
-          {% for link in links %}<li><a href="{{ link.url }}" rel="noopener noreferrer">{{ link.words }}</a></li>{% endfor %}
+        <ul class="plain contact">
+          {% for link in links %}<li>{% include 'parts/icon.twig' with {name: link.icon} only %}<a href="{{ link.url }}" rel="noopener noreferrer">{{ link.words }}</a></li>{% endfor %}
         </ul>
       </dd>
     </dl>

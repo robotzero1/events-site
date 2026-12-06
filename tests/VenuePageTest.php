@@ -35,7 +35,7 @@ final class VenuePageTest extends TestCase
             'lat' => 36.7465,
             'lng' => -3.5179,
             'social_links' => [
-                ['platform' => 'Instagram', 'url' => 'https://instagram.example/centro'],
+                ['platform' => 'Instagram', 'url' => 'https://www.instagram.com/centro'],
                 ['platform' => '', 'url' => 'https://x.example/centro'],
                 ['platform' => 'Not a web page', 'url' => 'javascript:alert(1)'],
             ],
@@ -114,9 +114,10 @@ final class VenuePageTest extends TestCase
         $this->assertSame('tel:958600000', $this->attribute($page, '//a[text()="958 60 00 00"]/@href'));
         $this->assertSame('mailto:centro@example.com', $this->attribute($page, '//a[text()="centro@example.com"]/@href'));
         $this->assertSame('https://www.centro.example/', $this->attribute($page, '//a[text()="centro.example"]/@href'));
-        $this->assertSame(3, $page->query('//ul[contains(@class, "contact")]/li/*[local-name()="svg"][@aria-hidden="true"]')->length);
-        $this->assertSame(['Phone: 958 60 00 00', 'Email: centro@example.com', 'Website: centro.example'], $this->texts($page, '//ul[contains(@class, "contact")]/li'));
+        $this->assertSame(3, $page->query('//dt[text()="Get in touch"]/following-sibling::dd/ul/li/*[local-name()="svg"][@aria-hidden="true"]')->length);
+        $this->assertSame(['Phone: 958 60 00 00', 'Email: centro@example.com', 'Website: centro.example'], $this->texts($page, '//dt[text()="Get in touch"]/following-sibling::dd/ul/li'));
         $this->assertSame(['Instagram', 'x.example/centro'], $this->texts($page, '//aside//dt[text()="Elsewhere"]/following-sibling::dd//a'));
+        $this->assertSame(['icon icon-instagram', 'icon icon-link'], array_map(fn ($node) => $node->value, iterator_to_array($page->query('//aside//dt[text()="Elsewhere"]/following-sibling::dd//*[local-name()="svg"][@aria-hidden="true"]/@class'))));
         $this->assertSame('The hall from the street', $this->attribute($page, '//div[@class="gallery"]//img/@alt'));
         $this->assertSame(["The town's cultural centre.", 'Films on Wednesdays and Sundays.'], $this->texts($page, '//div[@class="description"]/p'));
         $this->assertSame("The town's cultural centre. Films on Wednesdays and Sundays.", $this->attribute($page, '//meta[@name="description"]/@content'));

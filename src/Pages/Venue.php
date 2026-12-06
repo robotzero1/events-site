@@ -37,7 +37,7 @@ final class Venue implements Page
             'website' => ($site = Text::webAddress($venue['website'])) !== null ? ['url' => $site, 'words' => Text::shortAddress($site)] : null,
             // Only a web page's address is linked; one that is not is left out.
             'links' => array_values(array_filter(array_map(fn (array $link) => ($url = Text::webAddress($link['url'])) !== null
-                ? ['url' => $url, 'words' => trim((string) $link['platform']) !== '' ? $link['platform'] : Text::shortAddress($url)]
+                ? ['url' => $url, 'words' => trim((string) $link['platform']) !== '' ? $link['platform'] : Text::shortAddress($url), 'icon' => self::iconFor($url)]
                 : null, $venue['social_links']))),
             'photos' => array_map(fn (array $photo) => [
                 'url' => $photo['url'],
@@ -47,5 +47,30 @@ final class Venue implements Page
             'days' => (new EventLines($language))->byDay($venue['upcoming_events'], $asking->today(), $asking->today()),
         ], $venue['name'], Text::summary($venue['description']) ?? $strings->get('venue.description', $venue['venue_type']['name'], $venue['location']['name']),
             image: Text::webAddress($venue['photos'][0]['url'] ?? null));
+    }
+
+    /** Which icon a social link has: known by its website, the platform's name being free text; any other is a link. */
+    private const ICONS = [
+        'instagram.com' => 'instagram',
+        'facebook.com' => 'facebook',
+        'fb.com' => 'facebook',
+        'x.com' => 'x',
+        'twitter.com' => 'x',
+        'youtube.com' => 'youtube',
+        'youtu.be' => 'youtube',
+        'tiktok.com' => 'tiktok',
+    ];
+
+    private static function iconFor(string $url): string
+    {
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+
+        foreach (self::ICONS as $site => $icon) {
+            if ($host === $site || str_ends_with($host, ".{$site}")) {
+                return $icon;
+            }
+        }
+
+        return 'link';
     }
 }
