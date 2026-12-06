@@ -114,6 +114,8 @@ final class VenuePageTest extends TestCase
         $this->assertSame('tel:958600000', $this->attribute($page, '//a[text()="958 60 00 00"]/@href'));
         $this->assertSame('mailto:centro@example.com', $this->attribute($page, '//a[text()="centro@example.com"]/@href'));
         $this->assertSame('https://www.centro.example/', $this->attribute($page, '//a[text()="centro.example"]/@href'));
+        $this->assertSame(3, $page->query('//ul[contains(@class, "contact")]/li/*[local-name()="svg"][@aria-hidden="true"]')->length);
+        $this->assertSame(['Phone: 958 60 00 00', 'Email: centro@example.com', 'Website: centro.example'], $this->texts($page, '//ul[contains(@class, "contact")]/li'));
         $this->assertSame(['Instagram', 'x.example/centro'], $this->texts($page, '//aside//dt[text()="Elsewhere"]/following-sibling::dd//a'));
         $this->assertSame('The hall from the street', $this->attribute($page, '//div[@class="gallery"]//img/@alt'));
         $this->assertSame(["The town's cultural centre.", 'Films on Wednesdays and Sundays.'], $this->texts($page, '//div[@class="description"]/p'));

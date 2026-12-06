@@ -32,10 +32,10 @@
     <dl>
       <dt>{{ t('venue.contact') }}</dt>
       <dd>
-        <ul class="plain">
-          {% if phone %}<li><span class="hidden">{{ t('venue.phone') }}: </span><a href="{{ phone.dial }}">{{ phone.words }}</a></li>{% endif %}
-          {% if email %}<li><span class="hidden">{{ t('venue.email') }}: </span><a href="{{ email.mail }}">{{ email.words }}</a></li>{% endif %}
-          {% if website %}<li><span class="hidden">{{ t('venue.website') }}: </span><a href="{{ website.url }}" rel="noopener noreferrer">{{ website.words }}</a></li>{% endif %}
+        <ul class="plain contact">
+          {% if phone %}<li>{% include 'parts/icon.twig' with {name: 'phone'} only %}<span class="hidden">{{ t('venue.phone') }}: </span><a href="{{ phone.dial }}">{{ phone.words }}</a></li>{% endif %}
+          {% if email %}<li>{% include 'parts/icon.twig' with {name: 'email'} only %}<span class="hidden">{{ t('venue.email') }}: </span><a href="{{ email.mail }}">{{ email.words }}</a></li>{% endif %}
+          {% if website %}<li>{% include 'parts/icon.twig' with {name: 'website'} only %}<span class="hidden">{{ t('venue.website') }}: </span><a href="{{ website.url }}" rel="noopener noreferrer">{{ website.words }}</a></li>{% endif %}
         </ul>
       </dd>
     </dl>
