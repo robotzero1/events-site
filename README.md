@@ -40,11 +40,12 @@ Emptying `var/cache` forgets every answer kept.
 
 ## The server
 
-The site runs at the root of https://events.firemouth.net, on the server the API is on, beside the API (`/api/`, `/storage/`, `/up`) and its admin panel (`/admin/`).
+The site runs at https://planazo.uno, on the server the API is on. The API (`/api/`, `/storage/`, `/up`) and its admin panel (`/admin/`) stay at https://events.firemouth.net, where the site was until it moved to planazo.uno. Every other address there is sent on to the same address at planazo.uno (301).
 
 - **It is in `/var/www/events-site`**, cloned from this repository and owned by `deploy`, and runs as a user of its own, `events-site`, in a PHP-FPM pool of its own (`deploy/php-fpm/events-site.conf`, installed as `/etc/php/8.4/fpm/pool.d/events-site.conf`), so that it cannot read the API's settings. Its `var/` (cache, log, secret) is the only thing it writes, and belongs to `events-site`.
 - **Its settings** are `config.local.php` (from `deploy/config.local.php.example`): it asks the API by its own name over HTTPS but connects to `127.0.0.1`, which is the one address the API believes `X-Forwarded-For` from. Plain HTTP would not do: the server sends it on to HTTPS.
-- **nginx** gives it every address the API and the panel do not take, by `deploy/nginx/events-site.conf`, copied to `/etc/nginx/snippets/` and included in the server block of `/etc/nginx/sites-available/events` in place of the API's own `location /` (the file as it was is kept as `/root/events-site.before-public-site`). After changing the snippet: copy it again, `sudo nginx -t`, `sudo systemctl reload nginx`.
+- **nginx** answers planazo.uno by `deploy/nginx/planazo.uno.conf`, copied to `/etc/nginx/sites-available/planazo.uno` and linked from `sites-enabled`. It sends plain HTTP and `www.planazo.uno` on to `https://planazo.uno`, and gives every address there to the site by `deploy/nginx/events-site-pages.conf`, copied to `/etc/nginx/snippets/`. Requests may be 8 MB, for a poster. At events.firemouth.net, `deploy/nginx/events-site.conf` (in `/etc/nginx/snippets/`, included in the server block of `/etc/nginx/sites-available/events` in place of the API's own `location /`) keeps the API's addresses and sends every other one to planazo.uno. The file as it was before the site moved is kept as `/root/events-site.before-planazo`. After changing any of these: copy it again, `sudo nginx -t`, `sudo systemctl reload nginx`.
+- **HTTPS for planazo.uno** is a Let's Encrypt certificate for `planazo.uno` and `www.planazo.uno`, got by `sudo certbot certonly --nginx -d planazo.uno -d www.planazo.uno` and renewed by certbot as the API's is.
 - **Bringing it up to date** with `main` is `events-site-deploy`, as `deploy`: it pulls, installs, forgets the answers kept and reloads PHP. The command is `deploy/events-site-deploy`; after changing it, install it with `sudo install -m 755 deploy/events-site-deploy /usr/local/bin/events-site-deploy`.
 
 ## Tests

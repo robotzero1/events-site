@@ -4,7 +4,7 @@ The public website of the events listing: plain PHP 8.2+ with Twig, building eve
 
 ## Live
 
-It answers at the root of https://events.firemouth.net since 2026-10-28 (#12), on the API's server, as its own user in its own PHP pool; how is under "The server" in `README.md`. Bring it up to date with `events-site-deploy` on the server, as `deploy`, after pushing to `main`. Run the real checks against the local API before (`bin/with-local-api.php`), never against the live site: they send Suggestions.
+It answers at https://planazo.uno, on the API's server, as its own user in its own PHP pool; how is under "The server" in `README.md`. From 2026-10-28 (#12) it was at the root of https://events.firemouth.net. On 2026-12-16 the owner chose to move it to planazo.uno. The API and the admin panel stay at events.firemouth.net, whose other addresses are sent on to planazo.uno (301), and the site still asks the API by that name. Bring it up to date with `events-site-deploy` on the server, as `deploy`, after pushing to `main`. Run the real checks against the local API before (`bin/with-local-api.php`), never against the live site: they send Suggestions.
 
 ## Decisions
 

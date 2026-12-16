@@ -7,6 +7,6 @@ return [
     // The API by its own name over HTTPS, connected to on this machine, whose requests it believes X-Forwarded-For from.
     'api' => 'https://events.firemouth.net/api',
     'api_connect_to' => '127.0.0.1',
-    'site_url' => 'https://events.firemouth.net',
+    'site_url' => 'https://planazo.uno',
     'var' => '/var/www/events-site/var',
 ];
