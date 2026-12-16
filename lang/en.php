@@ -192,7 +192,7 @@ return [
     'privacy.description' => 'What this site keeps of what you send it and of your visit, and for how long.',
     'privacy.intro' => 'This page says what the site keeps when you visit it or write to it, why, and for how long. We keep as little as we can.',
     'privacy.who.heading' => 'Who is responsible',
-    'privacy.who.text' => 'The site and what it keeps are the responsibility of [Name of the person or business responsible for the site].',
+    'privacy.who.text' => 'The site and what it keeps are the responsibility of Andrew McCabe.',
     'privacy.ask.before' => 'To ask about anything on this page,',
     'privacy.ask.link' => 'write to us',
     'privacy.ask.after' => '.',

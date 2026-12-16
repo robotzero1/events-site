@@ -52,6 +52,16 @@ final class PrivacyPageTest extends TestCase
         $this->assertStringContainsString('Esta web no usa cookies', $this->text($page, '//main'));
     }
 
+    public function test_it_names_who_is_responsible_and_no_placeholder(): void
+    {
+        foreach (['/en/privacy', '/es/privacidad'] as $path) {
+            $main = $this->text($this->page($this->visit($path)), '//main');
+
+            $this->assertStringContainsString('Andrew McCabe', $main, $path);
+            $this->assertStringNotContainsString('[', $main, $path);
+        }
+    }
+
     public function test_it_leads_to_the_contact_page_to_ask_for_anything_and_to_the_aepd(): void
     {
         $page = $this->page($this->visit('/en/privacy'));

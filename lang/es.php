@@ -192,7 +192,7 @@ return [
     'privacy.description' => 'Qué guarda esta web de lo que le envías y de tu visita, y durante cuánto tiempo.',
     'privacy.intro' => 'Esta página explica qué guarda la web cuando la visitas o nos escribes, para qué y durante cuánto tiempo. Guardamos lo menos posible.',
     'privacy.who.heading' => 'Quién es responsable',
-    'privacy.who.text' => 'Responsable de esta web y de lo que guarda: [Nombre de la persona o la empresa responsable de la web].',
+    'privacy.who.text' => 'Responsable de esta web y de lo que guarda: Andrew McCabe.',
     'privacy.ask.before' => 'Para preguntar por cualquier cosa de esta página,',
     'privacy.ask.link' => 'escríbenos',
     'privacy.ask.after' => '.',
