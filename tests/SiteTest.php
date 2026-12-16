@@ -129,6 +129,17 @@ final class SiteTest extends TestCase
         $this->assertSame('es', $response->headers['Content-Language']);
     }
 
+    public function test_the_footer_credits_who_made_the_site_in_each_language(): void
+    {
+        $english = $this->xpath($this->visit('/en/about'));
+        $spanish = $this->xpath($this->visit('/es/acerca'));
+
+        $this->assertSame('Made by luma.digital', preg_replace('/\s+/', ' ', $this->text($english, '//footer//*[@class="credit"]')));
+        $this->assertSame('Hecho por luma.digital', preg_replace('/\s+/', ' ', $this->text($spanish, '//footer//*[@class="credit"]')));
+        $this->assertSame('https://luma.digital/', $this->attribute($english, '//footer//*[@class="credit"]/a/@href'));
+        $this->assertSame('luma.digital', $this->text($english, '//footer//*[@class="credit"]/a'));
+    }
+
     public function test_everything_is_inside_one_class_for_a_theme_to_leave_alone(): void
     {
         $page = $this->xpath($this->visit('/en/about'));

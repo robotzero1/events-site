@@ -15,6 +15,8 @@ return [
     'nav.other' => 'Español',
 
     'foot.checked' => 'Every event is checked by a person before it appears.',
+    // Before the name of who made the site, which is a link to their website.
+    'foot.made_by' => 'Made by',
 
     'about.title' => 'About this site',
     'about.description' => 'What this listing is and who makes it.',

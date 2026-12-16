@@ -15,6 +15,8 @@ return [
     'nav.other' => 'English',
 
     'foot.checked' => 'Cada evento lo revisa una persona antes de publicarse.',
+    // Before the name of who made the site, which is a link to their website.
+    'foot.made_by' => 'Hecho por',
 
     'about.title' => 'Acerca de esta web',
     'about.description' => 'Qué es esta agenda y quién la hace.',
