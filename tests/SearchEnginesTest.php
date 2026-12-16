@@ -170,7 +170,7 @@ final class SearchEnginesTest extends TestCase
         $addresses = array_map(fn ($loc) => $loc->textContent, iterator_to_array($xpath->query('//s:url/s:loc')));
 
         foreach ([
-            '/es/', '/en/', '/es/eventos', '/en/events', '/es/sugerir', '/en/suggest', '/es/contacto', '/en/contact', '/es/acerca', '/en/about',
+            '/es/', '/en/', '/es/eventos', '/en/events', '/es/sugerir', '/en/suggest', '/es/contacto', '/en/contact', '/es/acerca', '/en/about', '/es/privacidad', '/en/privacy',
             '/es/eventos-en/motril', '/en/events-in/almunecar', '/es/categoria/cine', '/en/category/mercados',
             '/es/lugar/centro-cultural', '/en/venue/centro-cultural',
             '/es/evento/book-fair', '/en/event/book-fair', '/es/evento/cria-cuervos', '/en/event/el-espiritu-de-la-colmena',

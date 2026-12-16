@@ -15,6 +15,7 @@ use EventsSite\Pages\Event;
 use EventsSite\Pages\Events;
 use EventsSite\Pages\Home;
 use EventsSite\Pages\Page;
+use EventsSite\Pages\Privacy;
 use EventsSite\Pages\Suggest;
 use EventsSite\Pages\Venue;
 use Closure;
@@ -60,6 +61,7 @@ final class Site
             'contact' => new Contact($secret),
             'home' => new Home(),
             'about' => new About(),
+            'privacy' => new Privacy(),
             'events' => new Events(),
             'event' => new Event(),
             'venue' => new Venue(),

@@ -23,6 +23,7 @@ final class Addresses
         'suggest' => ['es' => 'sugerir', 'en' => 'suggest'],
         'contact' => ['es' => 'contacto', 'en' => 'contact'],
         'about' => ['es' => 'acerca', 'en' => 'about'],
+        'privacy' => ['es' => 'privacidad', 'en' => 'privacy'],
     ];
 
     /** A listing's filters: the name the code knows each by, then its name in each language's addresses. */

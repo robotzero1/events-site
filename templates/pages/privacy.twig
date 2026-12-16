@@ -1,0 +1,30 @@
+{# What the site keeps, and why, and for how long. Every word is in the language files; a link's words are kept apart
+   from the sentence around it, so that nothing is put in as HTML. #}
+<article class="privacy prose">
+  <h1 class="page-title">{{ t('privacy.title') }}</h1>
+  <p>{{ t('privacy.intro') }}</p>
+
+  <h2>{{ t('privacy.who.heading') }}</h2>
+  <p>{{ t('privacy.who.text') }}</p>
+  <p>{{ t('privacy.ask.before') }} <a class="contact" href="{{ path('contact') }}">{{ t('privacy.ask.link') }}</a>{{ t('privacy.ask.after') }}</p>
+
+  <h2>{{ t('privacy.kept.heading') }}</h2>
+  <ul>
+    {% for item in ['contact', 'suggest', 'visits', 'limits', 'search', 'backups'] %}
+    <li><strong>{{ t('privacy.kept.' ~ item ~ '.what') }}</strong> {{ t('privacy.kept.' ~ item ~ '.text') }}</li>
+    {% endfor %}
+  </ul>
+  <p>{{ t('privacy.kept.why') }}</p>
+
+  <h2>{{ t('privacy.cookies.heading') }}</h2>
+  <p>{{ t('privacy.cookies.text') }}</p>
+
+  <h2>{{ t('privacy.others.heading') }}</h2>
+  <p>{{ t('privacy.others.text') }}</p>
+
+  <h2>{{ t('privacy.rights.heading') }}</h2>
+  <p>{{ t('privacy.rights.text') }}</p>
+  <p>{{ t('privacy.aepd.before') }} <a class="aepd" href="https://www.aepd.es/">aepd.es</a>{{ t('privacy.aepd.after') }}</p>
+
+  <p class="updated">{{ t('privacy.updated') }}</p>
+</article>
