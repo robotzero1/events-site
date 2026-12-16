@@ -34,6 +34,9 @@ final class SavedApi implements Api
     /** What the API says when it takes a Suggestion (`SuggestionController::store()`, 201). */
     public const TAKEN = ['message' => 'Thank you. Your suggestion has been sent.'];
 
+    /** What the API says when it takes a Message (`MessageController::store()`, 201). */
+    public const TAKEN_MESSAGE = ['message' => 'Thank you. Your message has been sent.'];
+
     /**
      * Have one path answered otherwise, whatever its query: for what the known state cannot show, as a price or a
      * page beyond the first. The answer should be a saved one changed (`answer()`), so that its shape stays the API's.
@@ -49,7 +52,7 @@ final class SavedApi implements Api
 
     /**
      * A form sent is never captured, sending one changing what the API holds: it is taken as the API takes a
-     * Suggestion, or answered as `instead()` says. The real check sends one to the real API.
+     * Suggestion or a Message, or answered as `instead()` says. The real check sends one to the real API.
      */
     public function post(string $path, array $fields, array $files, Language $language, string $visitor): array
     {
@@ -59,7 +62,7 @@ final class SavedApi implements Api
             return $this->instead[$path] instanceof \Throwable ? throw $this->instead[$path] : $this->instead[$path];
         }
 
-        return self::TAKEN;
+        return $path === '/messages' ? self::TAKEN_MESSAGE : self::TAKEN;
     }
 
     /** A saved answer, to be changed and given `instead()`. */

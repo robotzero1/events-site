@@ -1,0 +1,37 @@
+{# Writing to the site: a form sent to the site, which sends it on to the API. Nobody's address is on it. #}
+<article class="contact prose">
+  <h1 class="page-title">{{ t('contact.title') }}</h1>
+  <p>{{ t('contact.intro') }}</p>
+
+  {% if refusals.form is defined %}<p class="refused" role="alert">{{ refusals.form }}</p>{% endif %}
+
+  <form class="contact-form" method="post" action="{{ path('contact') }}">
+    <div>
+      <label for="c-name">{{ t('contact.name') }}</label>
+      <input id="c-name" type="text" name="name" value="{{ typed.name ?? '' }}" maxlength="100" required autocomplete="name"{% if refusals.name is defined %} aria-describedby="c-name-refused" aria-invalid="true"{% endif %}>
+      {% if refusals.name is defined %}<p class="refused" id="c-name-refused">{{ refusals.name }}</p>{% endif %}
+    </div>
+
+    <div>
+      <label for="c-email">{{ t('contact.email') }}</label>
+      <input id="c-email" type="email" name="email" value="{{ typed.email ?? '' }}" maxlength="255" required autocomplete="email" aria-describedby="c-email-hint{% if refusals.email is defined %} c-email-refused{% endif %}"{% if refusals.email is defined %} aria-invalid="true"{% endif %}>
+      <small id="c-email-hint">{{ t('contact.emailHint') }}</small>
+      {% if refusals.email is defined %}<p class="refused" id="c-email-refused">{{ refusals.email }}</p>{% endif %}
+    </div>
+
+    <div>
+      <label for="c-message">{{ t('contact.message') }}</label>
+      <textarea id="c-message" name="message" rows="8" maxlength="5000" required{% if refusals.message is defined %} aria-describedby="c-message-refused" aria-invalid="true"{% endif %}>{{ typed.message ?? '' }}</textarea>
+      {% if refusals.message is defined %}<p class="refused" id="c-message-refused">{{ refusals.message }}</p>{% endif %}
+    </div>
+
+    {# Never seen by a person, nor reached from the keyboard: a program filling in every field fills this in too. #}
+    <div class="hidden" aria-hidden="true">
+      <label for="c-{{ honeypot }}">{{ t('suggest.honeypot') }}</label>
+      <input id="c-{{ honeypot }}" type="text" name="{{ honeypot }}" value="" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="{{ shown_field }}" value="{{ shown }}">
+
+    <button type="submit">{{ t('contact.send') }}</button>
+  </form>
+</article>

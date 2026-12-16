@@ -10,6 +10,7 @@ use EventsSite\Api\NotThere;
 use EventsSite\Api\Unavailable;
 use EventsSite\Cache\Cache;
 use EventsSite\Pages\About;
+use EventsSite\Pages\Contact;
 use EventsSite\Pages\Event;
 use EventsSite\Pages\Events;
 use EventsSite\Pages\Home;
@@ -56,6 +57,7 @@ final class Site
     {
         return [
             'suggest' => new Suggest($secret),
+            'contact' => new Contact($secret),
             'home' => new Home(),
             'about' => new About(),
             'events' => new Events(),

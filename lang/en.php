@@ -11,6 +11,7 @@ return [
     'nav.skip' => 'Skip to the content',
     'nav.events' => 'All events',
     'nav.suggest' => 'Suggest an event',
+    'nav.contact' => 'Contact',
     'nav.about' => 'About this site',
     'nav.other' => 'Español',
 
@@ -21,6 +22,8 @@ return [
     'about.title' => 'About this site',
     'about.description' => 'What this listing is and who makes it.',
     'about.placeholder' => "The owner's words will go here: what the site is, who makes it and how events are chosen.",
+    'about.write' => 'Have a question or an idea?',
+    'about.writeLink' => 'Write to us',
 
     'notFound.title' => 'Not found',
     'notFound.body' => 'There is nothing at this address. The event may have been taken down, or the address mistyped.',
@@ -166,6 +169,23 @@ return [
     'suggest.tooOften' => "You've sent several suggestions in a short time. Please wait a while and try again.",
     'suggest.unavailable' => "Your suggestion couldn't be sent just now. Please try again in a few minutes: what you typed is still here.",
     'suggest.stale' => 'This form was open for a long time. Please check it and send it again.',
+
+    'contact.title' => 'Write to us',
+    'contact.description' => 'A question, an idea or something to put right: write to us.',
+    'contact.intro' => "If you have a question, an idea or something we should put right, write to us here. We'll reply to the email address you give.",
+    'contact.name' => 'Your name',
+    'contact.email' => 'Your email address',
+    'contact.emailHint' => 'So that we can reply. It is never shown.',
+    'contact.message' => 'Your message',
+    'contact.send' => 'Send',
+    'contact.thanksTitle' => 'Thank you',
+    'contact.thanks' => "Your message has been sent. We'll reply as soon as we can.",
+    'contact.refused.name' => 'Please give your name, in up to 100 letters.',
+    'contact.refused.email' => "That isn't an email address.",
+    'contact.refused.message' => 'Please write your message, in up to 5,000 letters.',
+    'contact.tooOften' => "You've sent several messages in a short time. Please wait a while and try again.",
+    'contact.unavailable' => "Your message couldn't be sent just now. Please try again in a few minutes: what you typed is still here.",
+    'contact.stale' => 'This form was open for a long time. Please check it and send it again.',
 
     // A Location's and a Category's own pages.
     'location.description' => 'Concerts, markets, fiestas, films and more in %s, day by day.',

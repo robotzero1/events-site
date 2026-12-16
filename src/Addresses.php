@@ -21,6 +21,7 @@ final class Addresses
         'location' => ['es' => 'eventos-en/{ref}', 'en' => 'events-in/{ref}'],
         'category' => ['es' => 'categoria/{ref}', 'en' => 'category/{ref}'],
         'suggest' => ['es' => 'sugerir', 'en' => 'suggest'],
+        'contact' => ['es' => 'contacto', 'en' => 'contact'],
         'about' => ['es' => 'acerca', 'en' => 'about'],
     ];
 
@@ -33,7 +34,7 @@ final class Addresses
         'q' => ['es' => 'q', 'en' => 'q'],
         'sort' => ['es' => 'orden', 'en' => 'sort'],
         'page' => ['es' => 'pagina', 'en' => 'page'],
-        // That a Suggestion has been sent, on the thank-you that follows.
+        // That a Suggestion or a Message has been sent, on the thank-you that follows.
         'sent' => ['es' => 'enviado', 'en' => 'sent'],
     ];
 

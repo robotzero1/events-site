@@ -1,6 +1,6 @@
 # events-site
 
-The public website of a regional events listing in Spain, in Spanish and English: what's on by day, search, each event and Venue, the events in each town and of each kind, and a form for anyone to suggest an event.
+The public website of a regional events listing in Spain, in Spanish and English: what's on by day, search, each event and Venue, the events in each town and of each kind, a form for anyone to suggest an event, and one to write to whoever runs the site.
 
 It is plain PHP with Twig and builds every page on the server from a separate events API, which is not public. It is made to run on its own first and to become a WordPress plugin later. The design is in the issues, starting with the spec (#1).
 

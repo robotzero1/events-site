@@ -11,6 +11,7 @@ return [
     'nav.skip' => 'Saltar al contenido',
     'nav.events' => 'Todos los eventos',
     'nav.suggest' => 'Sugerir un evento',
+    'nav.contact' => 'Contacto',
     'nav.about' => 'Acerca de esta web',
     'nav.other' => 'English',
 
@@ -21,6 +22,8 @@ return [
     'about.title' => 'Acerca de esta web',
     'about.description' => 'Qué es esta agenda y quién la hace.',
     'about.placeholder' => 'Aquí irá el texto de la dueña o el dueño de la web: qué es, quién la hace y cómo se eligen los eventos.',
+    'about.write' => '¿Tienes una pregunta o una idea?',
+    'about.writeLink' => 'Escríbenos',
 
     'notFound.title' => 'No encontrado',
     'notFound.body' => 'No hay nada en esta dirección. Puede que el evento se haya retirado o que la dirección esté mal escrita.',
@@ -166,6 +169,23 @@ return [
     'suggest.tooOften' => 'Has enviado varias sugerencias en poco tiempo. Espera un rato y vuelve a intentarlo.',
     'suggest.unavailable' => 'Ahora mismo no se ha podido enviar tu sugerencia. Vuelve a intentarlo dentro de unos minutos: lo que escribiste sigue aquí.',
     'suggest.stale' => 'Este formulario llevaba mucho tiempo abierto. Revísalo y vuelve a enviarlo.',
+
+    'contact.title' => 'Escríbenos',
+    'contact.description' => 'Una pregunta, una idea o algo que corregir: escríbenos.',
+    'contact.intro' => 'Si tienes una pregunta, una idea o algo que deberíamos corregir, escríbenos aquí. Te contestaremos a la dirección de correo que nos des.',
+    'contact.name' => 'Tu nombre',
+    'contact.email' => 'Tu dirección de correo',
+    'contact.emailHint' => 'Para poder contestarte. Nunca se muestra.',
+    'contact.message' => 'Tu mensaje',
+    'contact.send' => 'Enviar',
+    'contact.thanksTitle' => 'Gracias',
+    'contact.thanks' => 'Hemos recibido tu mensaje. Te contestaremos lo antes posible.',
+    'contact.refused.name' => 'Escribe tu nombre, de hasta 100 letras.',
+    'contact.refused.email' => 'Eso no es una dirección de correo.',
+    'contact.refused.message' => 'Escribe tu mensaje, de hasta 5.000 letras.',
+    'contact.tooOften' => 'Has enviado varios mensajes en poco tiempo. Espera un rato y vuelve a intentarlo.',
+    'contact.unavailable' => 'Ahora mismo no se ha podido enviar tu mensaje. Vuelve a intentarlo dentro de unos minutos: lo que escribiste sigue aquí.',
+    'contact.stale' => 'Este formulario llevaba mucho tiempo abierto. Revísalo y vuelve a enviarlo.',
 
     // Las páginas de cada localidad y de cada tipo de evento.
     'location.description' => 'Conciertos, mercados, fiestas, cine y más en %s, día a día.',

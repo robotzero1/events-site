@@ -36,7 +36,7 @@ final class Sitemap
 
     public function of(Asking $asking): string
     {
-        $pages = [['home', null], ['events', null], ['suggest', null], ['about', null]];
+        $pages = [['home', null], ['events', null], ['suggest', null], ['contact', null], ['about', null]];
 
         foreach (Places::of($asking)->regions as $region) {
             foreach ($region['locations'] as $location) {
