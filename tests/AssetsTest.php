@@ -48,6 +48,45 @@ final class AssetsTest extends TestCase
         $this->assertSame('font/woff2', $font->headers['Content-Type']);
     }
 
+    public function test_a_page_links_its_icons_by_a_fingerprint_of_their_contents(): void
+    {
+        $body = $this->site()->respond(new Visit('/en/about'))->body;
+
+        $this->assertMatchesRegularExpression('#<link rel="icon" href="/assets/favicon.svg\?v=[0-9a-f]{12}" type="image/svg\+xml">#', $body);
+        $this->assertMatchesRegularExpression('#<link rel="icon" href="/assets/favicon.ico\?v=[0-9a-f]{12}" sizes="32x32">#', $body);
+        $this->assertMatchesRegularExpression('#<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png\?v=[0-9a-f]{12}">#', $body);
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function icons(): array
+    {
+        return [
+            'the drawn one' => ['/assets/favicon.svg', 'image/svg+xml'],
+            'the one of old' => ['/assets/favicon.ico', 'image/x-icon'],
+            "a phone's home screen" => ['/assets/apple-touch-icon.png', 'image/png'],
+        ];
+    }
+
+    #[DataProvider('icons')]
+    public function test_the_icons_are_sent_as_what_they_are(string $path, string $type): void
+    {
+        $response = $this->site()->respond(new Visit($path));
+
+        $this->assertSame(200, $response->status);
+        $this->assertSame($type, $response->headers['Content-Type']);
+        $this->assertSame('public, max-age=31536000, immutable', $response->headers['Cache-Control']);
+    }
+
+    public function test_the_icon_at_the_root_is_the_icon_of_old_kept_a_day(): void
+    {
+        $response = $this->site()->respond(new Visit('/favicon.ico'));
+
+        $this->assertSame(200, $response->status);
+        $this->assertSame('image/x-icon', $response->headers['Content-Type']);
+        $this->assertSame('public, max-age=86400', $response->headers['Cache-Control']);
+        $this->assertSame(file_get_contents(dirname(__DIR__) . '/standalone/assets/favicon.ico'), $response->body);
+    }
+
     /** @return array<string, array{string}> */
     public static function notAssets(): array
     {

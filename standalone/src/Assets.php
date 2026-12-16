@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace EventsSite\Standalone;
 
 /**
- * The site's stylesheets and fonts, sent from `/assets/`: the core's look (`assets/`) and the standalone frame's own
+ * The site's stylesheets, fonts, scripts and icons, sent from `/assets/`: the core's look (`assets/`) and the standalone frame's own
  * (`standalone/assets/`). A stylesheet's address carries a fingerprint of its contents (`?v=`), so a browser keeps
  * it for a year and still fetches a changed one at once. Only files that are there and of a kind named here are
  * sent; anything else is not found. On the server nginx may send these itself.
@@ -16,6 +16,9 @@ final class Assets
         'css' => 'text/css; charset=utf-8',
         'woff2' => 'font/woff2',
         'js' => 'text/javascript; charset=utf-8',
+        'svg' => 'image/svg+xml',
+        'ico' => 'image/x-icon',
+        'png' => 'image/png',
     ];
 
     /** @var array<string, string> */

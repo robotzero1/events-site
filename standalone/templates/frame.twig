@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# The site's P: drawn for a browser that can, the icon of old for one that cannot, and a phone's home screen. #}
+  <link rel="icon" href="{{ icons.svg }}" type="image/svg+xml">
+  <link rel="icon" href="{{ icons.ico }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ icons.touch }}">
   {% for stylesheet in stylesheets %}
   <link rel="stylesheet" href="{{ stylesheet }}">
   {% endfor %}

@@ -66,6 +66,14 @@ final class Standalone
             return $this->assets->respond($visit->path) ?? new Response(404, ['Content-Type' => 'text/plain; charset=utf-8'], 'Not found');
         }
 
+        if ($visit->path === '/favicon.ico') {
+            // Where a browser or a search engine looks for the icon without being told: the same file, at an address
+            // with no fingerprint, so kept a day and not a year.
+            $icon = $this->assets->respond('/assets/favicon.ico') ?? throw new \LogicException('There is no favicon.ico.');
+
+            return new Response(200, ['Cache-Control' => 'public, max-age=86400'] + $icon->headers, $icon->body);
+        }
+
         $answer = $this->site->answer($visit);
 
         if ($answer->isDocument()) {
@@ -85,6 +93,11 @@ final class Standalone
             'site_url' => $this->siteUrl,
             'other' => $answer->alternates[$answer->language->other()->value] ?? null,
             'stylesheets' => [$this->assets->address('site.css'), $this->assets->address('frame.css')],
+            'icons' => [
+                'svg' => $this->assets->address('favicon.svg'),
+                'ico' => $this->assets->address('favicon.ico'),
+                'touch' => $this->assets->address('apple-touch-icon.png'),
+            ],
             'scripts' => array_map(fn (string $name) => $this->assets->address($name), $answer->scripts),
             // As JSON in which no `<` can close the script it is put in, whatever the API's text holds.
             'structured' => $answer->structured !== null
