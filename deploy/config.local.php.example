@@ -8,5 +8,7 @@ return [
     'api' => 'https://events.firemouth.net/api',
     'api_connect_to' => '127.0.0.1',
     'site_url' => 'https://planazo.uno',
+    // Whether search engines may read it: false turns them all away in robots.txt.
+    'indexed' => true,
     'var' => '/var/www/events-site/var',
 ];
