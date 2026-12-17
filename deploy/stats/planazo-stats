@@ -1,0 +1,37 @@
+#!/bin/sh
+# planazo.uno's visit statistics: GoAccess counts the site's own nginx log (planazo.access.log) and writes one page,
+# /var/www/stats/index.html, shown at https://events.firemouth.net/stats/ behind a password. Run every hour by
+# planazo-stats.timer, as root, who can read the log.
+#
+# Its totals are kept in /var/lib/planazo-stats, so they go back further than the log's 14 days. The log holds no
+# visitor's whole IP address (nginx shortens it, `planazo.uno.conf`), so neither do the totals; the panel of
+# addresses is left out all the same. Bots that say so are not counted.
+# The log rotated last night is read too, for what came after the last run before it was rotated: GoAccess counts
+# no line twice.
+set -eu
+
+LOGS=/var/log/nginx
+OUT=/var/www/stats
+DB=/var/lib/planazo-stats
+
+mkdir -p "$OUT" "$DB"
+
+set --
+for log in "$LOGS/planazo.access.log.1" "$LOGS/planazo.access.log"; do
+    [ -s "$log" ] && set -- "$@" "$log"
+done
+[ "$#" -gt 0 ] || exit 0
+
+goaccess "$@" \
+    --log-format=COMBINED \
+    --persist --restore --db-path="$DB" \
+    --ignore-crawlers \
+    --anonymize-ip \
+    --ignore-panel=HOSTS \
+    --ignore-panel=GEO_LOCATION \
+    --html-report-title="planazo.uno" \
+    --no-progress \
+    -o "$OUT/index.tmp.html"
+
+mv "$OUT/index.tmp.html" "$OUT/index.html"
+chmod 644 "$OUT/index.html"

@@ -1,0 +1,9 @@
+# planazo.uno's visit statistics, made by deploy/stats/planazo-stats. Installed as
+# /etc/systemd/system/planazo-stats.service, and run by planazo-stats.timer.
+[Unit]
+Description=planazo.uno visit statistics
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/planazo-stats
+Nice=10

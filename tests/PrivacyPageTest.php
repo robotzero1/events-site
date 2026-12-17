@@ -37,6 +37,9 @@ final class PrivacyPageTest extends TestCase
         // What is true of the site, said plainly: checked against the code and the server on 2026-12-16.
         $this->assertStringContainsString('This site sets no cookies', $main);
         $this->assertStringContainsString('14 days', $main);
+        // The visit statistics, counted from the site's own log, in which nginx shortens every address.
+        $this->assertStringContainsString('simple visit statistics', $main);
+        $this->assertStringContainsString('no whole IP address', $main);
         $this->assertStringContainsString('until we delete it', $main);
         $this->assertStringContainsString('90 days', $main);
         $this->assertStringContainsString('European Union', $main);

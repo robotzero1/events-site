@@ -1,0 +1,10 @@
+# Every hour, a few minutes past. Installed as /etc/systemd/system/planazo-stats.timer.
+[Unit]
+Description=planazo.uno visit statistics, every hour
+
+[Timer]
+OnCalendar=*-*-* *:07:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
