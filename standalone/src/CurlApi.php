@@ -14,7 +14,7 @@ use EventsSite\Language;
 /**
  * The API asked with PHP's curl. Every request says which language it wants and passes on the visitor's address in
  * `X-Forwarded-For`, which the API believes from its own machine alone. On the server the API is asked by its own
- * address (`https://events.firemouth.net/api`) but connected to on the machine itself (`$connectTo`, `127.0.0.1`),
+ * address (`https://api.example.com/api`) but connected to on the machine itself (`$connectTo`, `127.0.0.1`),
  * as curl's `CURLOPT_RESOLVE` does: the certificate is the site's, and the API sees the request come from
  * `127.0.0.1`, which it believes. Asking `http://127.0.0.1` would not do: the server sends plain HTTP on to HTTPS.
  */

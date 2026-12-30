@@ -1,6 +1,6 @@
 #!/bin/sh
 # planazo.uno's visit statistics: GoAccess counts the site's own nginx log (planazo.access.log) and writes one page,
-# /var/www/stats/index.html, shown at https://events.firemouth.net/stats/ behind a password. Run every hour by
+# /var/www/stats/index.html, shown at /stats/ on the API's host, behind a password. Run every hour by
 # planazo-stats.timer, as root, who can read the log.
 #
 # Its totals are kept in /var/lib/planazo-stats, so they go back further than the log's 14 days. The log holds no
