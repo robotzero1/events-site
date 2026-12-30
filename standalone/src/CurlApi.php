@@ -49,7 +49,7 @@ final class CurlApi implements Api
         return $this->ask($path, rtrim($this->base, '/') . $path, $language, $visitor, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $form], max($this->seconds, self::SENDING_SECONDS));
     }
 
-    /** The API's name and port, and the address to connect to for them: `events.firemouth.net:443:127.0.0.1`. */
+    /** The API's name and port, and the address to connect to for them: `api.example.com:443:127.0.0.1`. */
     private function resolving(): string
     {
         $parts = parse_url($this->base);
